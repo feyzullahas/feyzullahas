@@ -21,7 +21,7 @@
 
 .about-text p:first-child {
   color: var(--text-primary);
-  font-size: clamp(1.25rem, 2.25vw, 1.625rem);
+  font-size: clamp(1.125rem, 2vw, 1.4375rem);
   line-height: 1.35;
   font-weight: 540;
   letter-spacing: -0.025em;
