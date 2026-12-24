@@ -1,11 +1,5 @@
 .cv {
-  background: var(--bg-dark);
-}
-
-.cv .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  background: var(--surface);
 }
 
 .cv-content {
@@ -35,10 +29,6 @@
 }
 
 @media (max-width: 768px) {
-  .cv {
-    padding: 4rem 0;
-  }
-
   .cv-buttons {
     flex-direction: column;
   }

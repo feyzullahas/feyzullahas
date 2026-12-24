@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import BackgroundAnimation from './components/BackgroundAnimation';
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
 import ExperiencePage from './pages/ExperiencePage';
@@ -16,10 +15,10 @@ import './App.css';
 const AppContent = () => {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const dark = new URLSearchParams(location.search).get('tema') === 'koyu';
 
   return (
-    <div className="app">
-      <BackgroundAnimation />
+    <div className="app" data-theme={dark ? 'dark' : 'light'}>
       <Header />
       <main className={`main-content ${isHome ? '' : 'main-content-page'}`}>
         <ScrollToTop />

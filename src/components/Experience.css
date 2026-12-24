@@ -1,53 +1,46 @@
 .experience {
-  background: var(--bg-darker);
-}
-
-.experience .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  background: var(--surface-muted);
 }
 
 .experience-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 0;
+  max-width: 54rem;
+  margin: auto;
 }
 
 .experience-card {
-  background: transparent;
-  border: none;
-  border-left: 3px solid #2563eb;
-  border-radius: 0;
-  padding: 1.5rem 2rem;
+  padding: 2rem 0;
   display: flex;
-  flex-direction: row;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.5rem;
   transition: transform 0.3s, background-color 0.3s;
-  animation: fadeInLeft 0.6s ease both;
+  animation: fadeInLeft 0.6s ease backwards;
 }
+
 .experience-card:nth-child(1) { animation-delay: 0.1s; }
 .experience-card:nth-child(2) { animation-delay: 0.2s; }
 .experience-card:nth-child(3) { animation-delay: 0.3s; }
 .experience-card:nth-child(4) { animation-delay: 0.4s; }
 .experience-card:nth-child(5) { animation-delay: 0.5s; }
 
+.experience-card + .experience-card {
+  border-top: 1px solid var(--separator);
+}
+
 .experience-card:hover {
-  transform: translateX(10px);
-  background: rgba(37, 99, 235, 0.02);
-  box-shadow: none;
+  transform: translateX(5px);
 }
 
 .experience-image {
   width: 84px;
   height: 84px;
-  border-radius: 12px;
+  border-radius: 18px;
   overflow: hidden;
-  margin-top: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: 0.25rem;
+  background: white;
+  box-shadow: 0 4px 15px rgb(0 0 0 / 5%);
   flex-shrink: 0;
 }
 
@@ -64,21 +57,20 @@
 }
 
 .experience-title {
-  color: var(--text-primary);
-  font-size: 1.5rem;
-  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
 }
 
 .experience-company {
-  color: #2563eb;
-  font-size: 1.2rem;
-  margin: 0;
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 450;
+  letter-spacing: -0.012em;
 }
 
 .experience-period {
   color: var(--text-tertiary);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .experience-description {
@@ -87,10 +79,14 @@
   margin-top: 0.5rem;
 }
 
+.experience-description:empty {
+  display: none;
+}
+
 @keyframes fadeInLeft {
   from {
     opacity: 0;
-    transform: translateX(-30px);
+    transform: translateX(-20px);
   }
   to {
     opacity: 1;
@@ -99,13 +95,10 @@
 }
 
 @media (max-width: 768px) {
-  .experience {
-    padding: 4rem 0;
-  }
-
   .experience-card {
     flex-direction: column;
-    text-align: left;
+    gap: 1rem;
+    padding: 1.5rem 0;
   }
 
   .experience-image {

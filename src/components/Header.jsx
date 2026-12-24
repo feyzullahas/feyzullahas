@@ -148,6 +148,7 @@ const Header = () => {
       {/* Desktop Header */}
       <div className="desktop-header">
         <div className="container">
+          <span className="desktop-name">Feyzullah As</span>
           <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
             <ul className="nav-list">
               {navItems.map((item) => (

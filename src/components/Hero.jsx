@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import BackgroundAnimation from './BackgroundAnimation';
 import { useLanguage } from '../context/LanguageContext';
 import './Hero.css';
 
@@ -14,6 +14,7 @@ const Hero = () => {
 
   return (
     <section className="hero">
+      <BackgroundAnimation />
       <div className="container">
         <div className="hero-center">
           <div className="hero-image-wrapper">
@@ -22,11 +23,8 @@ const Hero = () => {
             </div>
           </div>
           <div className="hero-content">
-            <h1 className="hero-title">
-              <span className="hero-name">Feyzullah As</span>
-            </h1>
+            <h1 className="hero-title">Feyzullah As</h1>
             <p className="hero-subtitle">
-              {}
               {text.hero.subtitle}
             </p>
             <div className="hero-buttons">
