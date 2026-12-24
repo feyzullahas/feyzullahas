@@ -25,13 +25,13 @@
 .hero-image {
   position: relative;
   border-radius: 50%;
-  background: linear-gradient(160deg, #fff 2%, #ffffff60 38%, #9dbbe74d 61%, #fff 97%);
+  background: linear-gradient(160deg, #fff, #eee 61%, #fff);
   padding: clamp(5px, 0.8svh, 8px);
   box-shadow:
     inset 0 0 0 1px #ffffffa3,
     inset 0 -2px 4px #fff9,
-    0 14px 34px rgb(36 84 140 / 13%),
-    0 2px 4px rgb(36 84 140 / 9%);
+    0 14px 34px rgb(0 0 0 / 10%),
+    0 2px 4px rgb(0 0 0 / 8%);
   transition: transform 0.35s ease;
 }
 
@@ -48,7 +48,7 @@
 }
 
 [data-theme="dark"] .hero-image {
-  background: linear-gradient(145deg, #d6e9ff, #466a95 32%, #20374d 55%, #82bfff);
+  background: linear-gradient(145deg, #fff, #ddd 32%, #aaa 55%, #fff);
   box-shadow: inset 0 0 0 1px #ffffff66, 0 10px 42px #0005;
 }
 
@@ -71,6 +71,13 @@
   line-height: 1.25;
 }
 
+.hero-buttons,
+.cv-buttons {
+  --action: #000;
+  --action-hover: #292929;
+  --accent: #000;
+}
+
 .hero-buttons {
   display: flex;
   flex-direction: column;
@@ -78,6 +85,16 @@
   justify-content: center;
   align-items: center;
   margin-top: clamp(1.75rem, 4.5svh, 2.5rem);
+}
+
+[data-theme="dark"] :is(.hero-buttons, .cv-buttons) {
+  --action: #fff;
+  --action-hover: #e5e5e7;
+  --accent: #fff;
+}
+
+[data-theme="dark"] :is(.hero-buttons, .cv-buttons) :is(.btn-primary, .btn-secondary:hover) {
+  color: #000;
 }
 
 .btn {

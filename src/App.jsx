@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, useSearchParams } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -15,11 +16,33 @@ import './App.css';
 const AppContent = () => {
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const dark = new URLSearchParams(location.search).get('tema') === 'koyu';
+  const [params, setParams] = useSearchParams();
+  const [preference, setPreference] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+  const dark = params.has('tema') ? params.get('tema') === 'koyu' : preference;
+
+  const toggleTheme = () => {
+    setPreference(!dark);
+    try {
+      localStorage.setItem('theme', dark ? 'light' : 'dark');
+    } catch {
+      // Depolama kapalıysa tercih bu oturumda geçerli kalır.
+    }
+    if (params.has('tema')) {
+      const next = new URLSearchParams(params);
+      next.delete('tema');
+      setParams(next, { replace: true });
+    }
+  };
 
   return (
     <div className="app" data-theme={dark ? 'dark' : 'light'}>
-      <Header />
+      <Header dark={dark} onToggleTheme={toggleTheme} />
       <main className={`main-content ${isHome ? '' : 'main-content-page'}`}>
         <ScrollToTop />
         <Routes>

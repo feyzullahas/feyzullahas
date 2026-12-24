@@ -11,7 +11,7 @@ const About = () => {
         
         <div className="about-content">
           <div className="about-text">
-            <p>{text.about.paragraphs[0]}</p>
+            <p><strong>{text.about.paragraphs[0]}</strong></p>
             <p>{text.about.paragraphs[1]}</p>
           </div>
         </div>

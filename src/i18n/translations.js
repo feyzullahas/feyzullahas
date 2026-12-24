@@ -20,7 +20,8 @@ export const translations = {
     about: {
       title: 'Hakkımda',
       paragraphs: [
-        'Yazılım mühendisliği alanındaki teorik altyapısını geliştirdiği full-stack projelerle uygulamaya dönüştüren, yeni teknolojilere hızlı uyum sağlayan Bilgisayar Mühendisliği 4. sınıf öğrencisidir.','Yazılım Geliştirme Kulübü başkanlığı sürecinde edindiği liderlik ve ekip yönetimi becerilerini; Teknofest ve aktif hackathon deneyimleriyle güçlendirmiştir. Fikir aşamasından canlıya alınma sürecine kadar geliştirip son kullanıcıyla buluşturduğu projeler, onun analitik düşünme, problem çözme ve sonuç odaklı çalışma disiplinini göstermektedir.'
+        'Bilgisayar Mühendisliği son sınıf öğrencisi olarak okulda edindiğim temeli, geliştirdiğim full-stack projelerle pratiğe taşımayı seviyorum. Değişen teknolojilere çabuk alışıyor, yeni araçları öğrenip projelerime dahil ediyorum.',
+        'Yazılım Geliştirme Kulübü başkanlığı sürecimde edindiğim liderlik ve ekip yönetimi becerilerimi Teknofest ve aktif hackathon deneyimlerimle güçlendirdim. Fikir aşamasından canlıya alınma sürecine kadar geliştirip son kullanıcıyla buluşturduğum projeler; analitik düşünme, problem çözme ve sonuç odaklı çalışma disiplinimi yansıtmaktadır.',
       ],
       highlights: {
         education: {
@@ -102,17 +103,13 @@ export const translations = {
           items: [
             'Topluluk ve Kulüp Yönetimi',
             'Hackathon Deneyimi',
-            'Kriz Yönetimi',
-            'Stratejik Planlama',
           ],
         },
         {
           title: 'Teknik Beceriler',
           items: [
-            'Full-Stack Geliştirme',
-            'AI Destekli Geliştirme',
-            'Veritabanı Yönetimi',
-            'Python, C/C# Tabanlı Geliştirme',
+            'Yazılım kalite testi',
+            'C# .NET tabanlı backend geliştirme',
           ],
         },
       ],
@@ -154,8 +151,8 @@ export const translations = {
     about: {
       title: 'About Me',
       paragraphs: [
-        'A 4th-year Computer Engineering student who transforms his theoretical foundation in software engineering into practical applications through full-stack projects and adapts quickly to new technologies.',
-        'He has strengthened the leadership and team management skills gained during his presidency of the Software Development Club through his involvement in Teknofest and active hackathon experiences. The projects he has developed from the ideation stage to live deployment and delivered to end-users demonstrate his analytical thinking, problem-solving abilities, and result-oriented work discipline.'        
+        'As a final-year Computer Engineering student, I enjoy putting what I learn in class into practice through full-stack projects. I adapt quickly to changing technologies and incorporate new tools into my projects as I learn them.',
+        'Taking part in Teknofest and hackathons helped me strengthen the leadership and team management skills I gained as president of the Software Development Club. The projects I’ve taken from initial idea to launch reflect how I think analytically, solve problems, and stay focused on results.',
       ],
       highlights: {
         education: {
@@ -235,17 +232,13 @@ export const translations = {
           items: [
             'Community & Club Management',
             'Hackathon Experience',
-            'Crisis Management',
-            'Strategic Planning',
           ],
         },
         {
           title: 'Technical Skills',
           items: [
-            'Full-Stack Development',
-            'AI-Assisted Development',
-            'Database Management',
-            'Python, C/C# Based Development',
+            'Software quality testing',
+            'Backend development with C# and .NET',
           ],
         },
       ],

@@ -13,7 +13,7 @@ const navItems = [
   { key: 'contact', targetId: 'iletisim' },
 ];
 
-const Header = () => {
+const Header = ({ dark, onToggleTheme }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTargetId, setActiveTargetId] = useState(null);
   const { text, toggleLanguage, language } = useLanguage();
@@ -119,12 +119,33 @@ const Header = () => {
     navigate('/', { state: { scrollTo: targetId } });
   };
 
+  const themeLabel = language === 'tr'
+    ? (dark ? 'Açık moda geç' : 'Koyu moda geç')
+    : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+  const themeButton = (
+    <button type="button" className="theme-toggle" onClick={onToggleTheme}
+      aria-label={themeLabel} title={themeLabel}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {dark ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </>
+        ) : (
+          <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" />
+        )}
+      </svg>
+    </button>
+  );
+
   return (
     <header className="header">
       {/* Mobile Header Strip */}
       <div className="mobile-header-strip">
         <div className="mobile-header-container">
           <div className="mobile-name">Feyzullah As</div>
+          {themeButton}
           
           <button
             type="button"
@@ -168,6 +189,7 @@ const Header = () => {
               ))}
             </ul>
           </nav>
+          {themeButton}
 
           <button
             type="button"

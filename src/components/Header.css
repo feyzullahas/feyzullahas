@@ -70,6 +70,29 @@
   right: 2rem;
 }
 
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-primary);
+  background: var(--control);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-toggle svg {
+  width: 19px;
+}
+
+.desktop-header .theme-toggle {
+  position: absolute;
+  right: calc(2rem + 86px);
+}
+
+.theme-toggle:hover,
 .language-toggle:hover,
 .mobile-language-toggle:hover {
   background: color-mix(in srgb, var(--control), var(--text-primary) 5%);
@@ -155,7 +178,7 @@
     position: relative;
     width: 50px;
     height: 26px;
-    margin: 0 1rem;
+    margin: 0 0.875rem 0 0.5rem;
   }
 
   .lang-text {
